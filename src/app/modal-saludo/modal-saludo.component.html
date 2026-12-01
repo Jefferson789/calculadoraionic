@@ -1,0 +1,30 @@
+
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Historial de operaciones</ion-title>
+
+    <ion-buttons slot="end">
+      <ion-button (click)="cerrar()">
+        Cerrar
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <div *ngIf="historial.length === 0" class="vacio">
+    <ion-icon name="calculator-outline"></ion-icon>
+    <h3>No hay operaciones registradas</h3>
+    <p>Realiza algunos cálculos para verlos aquí.</p>
+  </div>
+
+  <ion-list *ngIf="historial.length > 0">
+    <ion-item *ngFor="let operacion of historial">
+      <ion-icon name="checkmark-circle"
+        color="success" slot="start"></ion-icon>
+      <ion-label>{{ operacion }}</ion-label>
+    </ion-item>
+  </ion-list>
+
+</ion-content>
